@@ -36,7 +36,7 @@ jobs:
           rm -rf ${{ inputs.doc_root }}
           mkdir -p ${{ inputs.doc_root }}
       - name: Download Documentation Artifact
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v5
         with:
           name: ${{inputs.artifact_name }}
           path: ${{ inputs.doc_root }}
@@ -48,7 +48,7 @@ jobs:
           git commit --amend -m "Updating Docs for commit ${{ steps.checkout.outputs.sha }}"
           git push --force-with-lease
       - name: Upload pages artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v4
         with:
           path: .
       - name: Deploy to GitHub Pages

@@ -16,7 +16,7 @@ jobs:
       id-token: write
       pages: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           ref: "gh-pages"
       - name: Test Document Root Exists
@@ -38,7 +38,7 @@ jobs:
           git push --force-with-lease
       - name: Upload pages artifact
         if: steps.doc-root.outputs.has-doc-root == 'true'
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v4
         with:
           path: .
       - name: Deploy to GitHub Pages
